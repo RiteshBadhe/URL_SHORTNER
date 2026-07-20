@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Shortener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <main class="shell">
+        <section class="hero">
+            <div class="badge">Spring Boot URL Shortener</div>
+            <h1>Turn long links into clean, shareable short URLs.</h1>
+            <p>
+                Create short links, copy them instantly, and track the original destination from a simple browser UI.
+            </p>
+        </section>
+
+        <section class="card">
+            <form id="shortenForm" class="form">
+                <label>
+                    Original URL
+                    <input id="originalUrl" type="url" placeholder="https://example.com/very/long/link" required />
+                </label>
+
+                <label>
+                    Custom code <span class="hint">optional</span>
+                    <input id="customCode" type="text" placeholder="my-link" />
+                </label>
+
+                <button type="submit">Create short URL</button>
+            </form>
+
+            <div id="status" class="status" aria-live="polite"></div>
+
+            <div id="result" class="result hidden">
+                <div class="result-row">
+                    <span>Short URL</span>
+                    <a id="shortUrl" href="#" target="_blank" rel="noopener noreferrer"></a>
+                </div>
+                <div class="result-row">
+                    <span>Short code</span>
+                    <strong id="shortCode"></strong>
+                </div>
+                <div class="result-row">
+                    <span>Original URL</span>
+                    <strong id="savedOriginalUrl"></strong>
+                </div>
+                <button id="copyButton" type="button" class="secondary">Copy short URL</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
